@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rabbit Coin Miner</title>
+
+    <!-- 🔥 1. SOCIAL BAR SCRIPT (Adsterra) -->
+    <script type='text/javascript' src='//pl28113228.effectivegatecpm.com/99/4a/2a/994a2a1a1e15431b485ff42f3dc5961e.js'></script>
+
+    <style>
+        /* --- THEME --- */
+        :root { --bg: #000; --card: #1c1c1e; --gold: #ffd700; --grad: linear-gradient(180deg, #ffd700, #d4af37); --green: #22c55e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: #fff; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        /* ADS */
+        .ad-slot { width: 100%; height: 60px; background: #111; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid #333; flex-shrink: 0; z-index: 100; }
+        .ad-slot.bottom { border-top: 1px solid #333; border-bottom: none; }
+
+        /* APP BODY */
+        .app-body { flex: 1; display: flex; flex-direction: column; position: relative; width: 100%; max-width: 400px; margin: 0 auto; overflow: hidden; }
+        .screen { flex: 1; display: none; flex-direction: column; padding: 15px; overflow-y: auto; padding-bottom: 90px; }
+        .screen.active { display: flex; }
+
+        /* MINE SCREEN */
+        .score-box { text-align: center; margin-top: 10px; }
+        .score-val { font-size: 38px; font-weight: 800; color: #fff; }
+        .coin-section { flex: 1; display: flex; justify-content: center; align-items: center; min-height: 250px; }
+        .coin { width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(#333, #000); border: 6px solid var(--gold); display: flex; justify-content: center; align-items: center; font-size: 80px; box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); cursor: pointer; transition: 0.1s; z-index: 5; }
+        .coin:active { transform: scale(0.95); }
+
+        .energy-wrap { width: 90%; margin: 0 auto 10px auto; background: #111; padding: 10px; border-radius: 12px; border: 1px solid #333; }
+        .progress-bg { width: 100%; height: 12px; background: #333; border-radius: 6px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 100%; background: var(--grad); transition: width 0.2s; }
+
+        /* REFILL MODAL */
+        .refill-modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 50; display: none; flex-direction: column; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-card { background: var(--card); padding: 30px; border-radius: 20px; text-align: center; border: 2px solid var(--gold); width: 85%; }
+        .refill-btn { background: var(--green); color: white; border: none; padding: 15px 30px; border-radius: 30px; font-weight: bold; margin-top: 20px; width: 100%; cursor: pointer; }
+
+        /* CARDS */
+        .card-box { background: #1c1c1e; padding: 20px; border-radius: 15px; text-align: center; border: 1px solid #333; margin-bottom: 20px; }
+        .input-field { width: 100%; padding: 12px; background: #2c2c2e; border: 1px solid #333; border-radius: 10px; color: white; margin-bottom: 10px; outline: none; }
+        .action-btn { width: 100%; padding: 15px; background: linear-gradient(180deg, #facc15, #b8860b); color: black; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; }
+        .copy-link-box { background: #111; padding: 10px; border: 1px dashed #555; border-radius: 8px; font-size: 12px; color: var(--gold); word-break: break-all; margin-bottom: 10px; }
+        .trans-item { background: #2c2c2e; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; font-size: 12px; border-left: 3px solid var(--gold); }
+        
+        .list-item { background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #333; }
+
+        /* NAV */
+        .nav-bar { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 95%; height: 65px; background: rgba(28, 28, 30, 0.95); border-radius: 35px; display: flex; justify-content: space-around; align-items: center; border: 1px solid #444; z-index: 20; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+        .nav-btn { font-size: 24px; opacity: 0.6; cursor: pointer; display: flex; flex-direction: column; align-items: center; color: #fff; width: 50px; }
+        .nav-btn.active { opacity: 1; color: var(--gold); transform: scale(1.1); }
+        .nav-txt { font-size: 10px; margin-top: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- 🔥 2. TOP BANNER AD -->
+    <div class="ad-slot">
+        <script type="text/javascript">
+            atOptions = { 'key' : '8c05b11864f3cbb7602104ae24616f84', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/8c05b11864f3cbb7602104ae24616f84/invoke.js"></script>
+    </div>
+
+    <div class="app-body">
+        
+        <!-- 1. MINE SCREEN -->
+        <div id="screen-tap" class="screen active">
+            <div class="score-box"><div class="score-val" id="score">...</div><div style="font-size:12px; color:#aaa;">Rabbit Coins</div></div>
+            <div class="coin-section">
+                <!-- Energy Refill Modal -->
+                <div id="refill-overlay" class="refill-modal">
+                    <div class="modal-card">
+                        <div style="font-size:50px;">🔋</div>
+                        <h2 style="margin:10px 0; color:white;">Energy Empty!</h2>
+                        <p style="color:#ccc; font-size:14px;">Watch Ad to refill instantly.</p>
+                        <button class="refill-btn" onclick="openDirectLink()">▶ Watch & Refill</button>
+                    </div>
+                </div>
+                <div class="coin" id="tap-btn">🐰</div>
+            </div>
+            <div class="energy-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:12px; color:#aaa; margin-bottom:5px;"><span>⚡ Energy</span><span id="energy-txt">500/500</span></div>
+                <div class="progress-bg"><div class="progress-fill" id="energy-bar"></div></div>
+            </div>
+        </div>
+
+        <!-- 2. TASKS SCREEN -->
+        <div id="screen-task" class="screen">
+            <h2 style="text-align: center; margin: 10px 0 20px;">Tasks</h2>
+            <div id="task-list-container"><div style="text-align:center; color:#555;">Loading...</div></div>
+        </div>
+
+        <!-- 3. WALLET SCREEN (USDT) -->
+        <div id="screen-wallet" class="screen">
+            <h2 style="text-align: center; margin: 10px 0 20px;">USDT Wallet</h2>
+            <div class="card-box">
+                <p style="color:#888; font-size:14px;">USDT Balance</p>
+                <h1 style="font-size:36px; margin:5px 0;">$<span id="usdt-val">0.00</span></h1>
+                <p style="font-size:12px; color:var(--gold);">100,000 Coins = $1.00</p>
+            </div>
+            <div style="margin-bottom:20px;">
+                <label style="font-size:12px; color:#888;">USDT Address (BEP20)</label>
+                <input type="text" id="wallet-addr" class="input-field" placeholder="0x...">
+                <label style="font-size:12px; color:#888;">Amount (Min $1)</label>
+                <input type="number" id="amt" class="input-field" placeholder="1">
+                <button class="action-btn" onclick="requestWithdraw()">WITHDRAW USDT</button>
+            </div>
+            <h3 style="font-size:14px; margin-bottom:10px; color:#ccc;">History</h3>
+            <div id="history-list"></div>
+        </div>
+
+        <!-- 4. FRIENDS SCREEN -->
+        <div id="screen-friends" class="screen">
+            <h2 style="text-align: center; margin: 10px 0 20px;">Invite Friends</h2>
+            <div class="card-box">
+                <div style="font-size:50px;">🎁</div>
+                <h3 style="margin:10px 0;">Refer & Earn</h3>
+                <p style="color:#ccc; font-size:13px; margin-bottom:15px;">You get <span style="color:var(--gold);">+2,500 Coins</span> per friend!</p>
+                <div class="copy-link-box" id="my-ref-link">Generating...</div>
+                <button class="action-btn" onclick="copyReferral()">COPY LINK</button>
+            </div>
+        </div>
+
+        <!-- NAV -->
+        <div class="nav-bar">
+            <div class="nav-btn active" onclick="switchTab('screen-tap', this)"><span>⛏️</span><span class="nav-txt">Mine</span></div>
+            <div class="nav-btn" onclick="switchTab('screen-task', this)"><span>📋</span><span class="nav-txt">Tasks</span></div>
+            <div class="nav-btn" onclick="switchTab('screen-wallet', this)"><span>💳</span><span class="nav-txt">Wallet</span></div>
+            <div class="nav-btn" onclick="switchTab('screen-friends', this)"><span>🤝</span><span class="nav-txt">Friends</span></div>
+        </div>
+    </div>
+
+    <!-- 🔥 3. BOTTOM BANNER AD -->
+    <div class="ad-slot bottom">
+        <script type="text/javascript">
+            atOptions = { 'key' : '8c05b11864f3cbb7602104ae24616f84', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/8c05b11864f3cbb7602104ae24616f84/invoke.js"></script>
+    </div>
+
+    <!-- FIREBASE & LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue, update, push, set, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDnXHIsMYP0A8bqmbHsWjavaVc0fGZzaGU",
+            authDomain: "move-app-98571.firebaseapp.com",
+            databaseURL: "https://move-app-98571-default-rtdb.firebaseio.com",
+            projectId: "move-app-98571",
+            storageBucket: "move-app-98571.appspot.com",
+            messagingSenderId: "220088535467",
+            appId: "1:2200"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // 🔥 DIRECT LINK (For Refill)
+        const DIRECT_LINK_URL = "https://www.effectivegatecpm.com/d17hr4g8im?key=bc2236bfc82b83eeacbb3d4a6fb7ab59";
+
+        // ECONOMY
+        const COINS_PER_USDT = 100000;
+        const MAX_ENERGY = 500;
+        
+        // --- AUTH & INIT ---
+        let userId = localStorage.getItem('r_uid');
+        if(!userId) {
+            userId = 'u' + Math.random().toString(36).substr(2, 8);
+            localStorage.setItem('r_uid', userId);
+        }
+
+        let score = 0;
+        let energy = MAX_ENERGY;
+
+        // 1. SYNC USER & REFERRAL
+        const urlParams = new URLSearchParams(window.location.search);
+        const refId = urlParams.get('ref');
+        const userRef = ref(db, 'users/' + userId);
+
+        get(userRef).then((snap) => {
+            if(!snap.exists()) {
+                // New User
+                let startScore = 0;
+                if(refId && refId !== userId) {
+                    startScore = 1000; // Welcome Bonus
+                    // Reward Inviter
+                    runTransaction(ref(db, 'users/' + refId + '/score'), (s) => (s || 0) + 2500);
+                }
+                set(userRef, { score: startScore, energy: MAX_ENERGY });
+            }
+        });
+
+        // Live Sync
+        onValue(userRef, (snap) => {
+            const data = snap.val();
+            if(data) {
+                score = data.score || 0;
+                energy = (data.energy !== undefined) ? data.energy : MAX_ENERGY;
+                updateUI();
+            }
+        });
+
+        // 2. LOAD TASKS
+        onValue(ref(db, 'tasks'), (snap) => {
+            const list = document.getElementById('task-list-container');
+            list.innerHTML = '';
+            snap.forEach(c => {
+                const t = c.val();
+                if(!localStorage.getItem(`task_${c.key}`)) {
+                    const d = document.createElement('div');
+                    d.className = 'list-item';
+                    d.innerHTML = `<div>${t.icon||'📌'} ${t.title}</div><div style="color:var(--gold);">+${t.reward}</div>`;
+                    d.onclick = () => {
+                        window.open(t.link, '_blank');
+                        setTimeout(() => {
+                            if(confirm("Did you complete the task?")) {
+                                score += parseInt(t.reward);
+                                update(userRef, { score: score });
+                                localStorage.setItem(`task_${c.key}`, true);
+                                d.remove();
+                            }
+                        }, 5000);
+                    };
+                    list.appendChild(d);
+                }
+            });
+        });
+
+        // 3. LOAD HISTORY
+        onValue(ref(db, `withdrawals/${userId}`), (snap) => {
+            const list = document.getElementById('history-list');
+            list.innerHTML = '';
+            const arr = [];
+            snap.forEach(c => arr.push(c.val()));
+            arr.reverse().forEach(h => {
+                list.innerHTML += `
+                    <div class="trans-item">
+                        <div>$${h.amount} to ${h.method.substr(0,6)}...</div>
+                        <div style="color:${h.status==='Pending'?'orange':(h.status==='Success'?'var(--green)':'red')}">${h.status}</div>
+                    </div>`;
+            });
+        });
+
+        // UI & ACTIONS
+        function updateUI() {
+            document.getElementById('score').innerText = score.toLocaleString();
+            document.getElementById('usdt-val').innerText = (score / COINS_PER_USDT).toFixed(4);
+            document.getElementById('energy-txt').innerText = `${energy}/${MAX_ENERGY}`;
+            document.getElementById('energy-bar').style.width = `${(energy/MAX_ENERGY)*100}%`;
+            
+            const baseUrl = window.location.href.split('?')[0]; 
+            document.getElementById('my-ref-link').innerText = `${baseUrl}?ref=${userId}`;
+        }
+
+        // Tap
+        document.getElementById('tap-btn').addEventListener('click', (e) => {
+            if (energy > 0) {
+                score++;
+                energy--;
+                updateUI();
+                
+                const f = document.createElement('div');
+                f.innerText = '+1';
+                f.style = `position:absolute; left:${e.clientX}px; top:${e.clientY-30}px; color:white; font-weight:bold; pointer-events:none; transition:0.5s; z-index:20; text-shadow:0 0 5px black;`;
+                document.body.appendChild(f);
+                setTimeout(() => { f.style.transform = 'translateY(-50px)'; f.style.opacity = 0; }, 10);
+                setTimeout(() => f.remove(), 500);
+
+                update(userRef, { score: score, energy: energy });
+            } else {
+                document.getElementById('refill-overlay').style.display = 'flex';
+            }
+        });
+
+        // Refill
+        window.openDirectLink = () => {
+            window.open(DIRECT_LINK_URL, '_blank');
+            const btn = document.querySelector('.refill-btn');
+            btn.innerText = "Verifying...";
+            btn.disabled = true;
+            setTimeout(() => {
+                energy = MAX_ENERGY;
+                update(userRef, { energy: energy });
+                document.getElementById('refill-overlay').style.display = 'none';
+                btn.innerText = "▶ Watch & Refill";
+                btn.disabled = false;
+            }, 5000);
+        };
+
+        // Withdraw
+        window.requestWithdraw = () => {
+            const addr = document.getElementById('wallet-addr').value;
+            const amt = parseFloat(document.getElementById('amt').value);
+            if(!addr || amt < 1) return alert("Min $1 Withdraw");
+            const cost = amt * COINS_PER_USDT;
+            if(score < cost) return alert(`Need ${cost.toLocaleString()} coins`);
+
+            if(confirm(`Withdraw $${amt} USDT?`)) {
+                score -= cost;
+                update(userRef, { score: score });
+                push(ref(db, 'withdrawals/' + userId), {
+                    amount: amt,
+                    method: addr,
+                    status: 'Pending',
+                    timestamp: Date.now()
+                });
+                alert("Request Sent!");
+            }
+        };
+
+        window.copyReferral = () => {
+            navigator.clipboard.writeText(document.getElementById('my-ref-link').innerText);
+            alert("Link Copied!");
+        };
+
+        window.switchTab = (id, el) => {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+        };
+
+        // Auto Regen
+        setInterval(() => {
+            if(energy < MAX_ENERGY && document.getElementById('refill-overlay').style.display === 'none') {
+                energy++;
+                updateUI();
+                update(userRef, { energy: energy });
+            }
+        }, 4000);
+
+    </script>
+</body>
+</html>
